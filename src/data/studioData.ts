@@ -217,7 +217,7 @@ export const FLAGSHIP_GAME = {
   status: 'Announced Flagship Title',
   summary:
     'Command alliances, outmaneuver rival fronts across constituencies, and balance public sentiment in an upcoming political strategy title engineered to run smoothly across desktop, mobile, and web.',
-  imageSrc: '/images/king-makers-keyart.jpg',
+  imageSrc: './images/king-makers-keyart.jpg',
   projectDetails: [
     {
       label: 'Core Loop',

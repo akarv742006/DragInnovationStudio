@@ -325,7 +325,7 @@ export function PoliticalBoard3D({
             style={{ transform: 'rotateX(10deg) rotateY(-8deg)' }}
           >
             <img
-              src="/images/king-makers-keyart.jpg"
+              src="./images/king-makers-keyart.jpg"
               alt="King Makers of Indian Politics tactical war room concept"
               className="w-full h-full object-cover"
               loading="lazy"
