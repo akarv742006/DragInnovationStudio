@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg-canvas: #030504;
+  --bg-surface: #070b08;
+  --bg-elevated: #0d1510;
+  --bg-glass: rgba(5, 8, 6, 0.88);
+  --text-primary: #eef6f0;
+  --text-secondary: #9fb8a8;
+  --text-muted: #6e8677;
+  --border-subtle: rgba(34, 211, 102, 0.18);
+  --border-accent: rgba(34, 229, 111, 0.48);
+  --accent-fill: #137a3d;
+  --accent-primary: #24dc6d;
+  --accent-secondary: #cbd6cf;
+  --accent-contrast-text: #f3fbf5;
+  --armor-sheen: rgba(215, 232, 221, 0.14);
+  --shadow-tint: rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #eaf3ec;
+  --bg-surface: #f6fbf7;
+  --bg-elevated: #d6e9dc;
+  --bg-glass: rgba(246, 251, 247, 0.92);
+  --text-primary: #060b08;
+  --text-secondary: #1e3326;
+  --text-muted: #3f5a49;
+  --border-subtle: rgba(15, 84, 42, 0.18);
+  --border-accent: rgba(15, 118, 56, 0.45);
+  --accent-fill: #116b35;
+  --accent-primary: #116b35;
+  --accent-secondary: #2e3e34;
+  --accent-contrast-text: #f3fbf5;
+  --armor-sheen: rgba(255, 255, 255, 0.6);
+  --shadow-tint: rgba(6, 11, 8, 0.14);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Doomsday portal glow & forged armor surface */
+.armor-panel {
+  box-shadow:
+    inset 0 1px 0 var(--armor-sheen),
+    0 20px 44px -18px var(--shadow-tint);
+}
+
+.doomsday-portal-bg {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(34, 229, 111, 0.32) 0%,
+    rgba(19, 122, 61, 0.22) 34%,
+    rgba(7, 15, 10, 0.7) 64%,
+    transparent 82%
+  );
+}
+
+/* CSS 3D fallback & spatial depth utilities */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(6deg) rotateY(-8deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 14px) rotateX(-4deg) rotateY(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-css-3d-float {
+    animation: floatSlow 8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: var(--bg-surface) !important;
+  }
+}
